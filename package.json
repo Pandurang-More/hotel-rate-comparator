@@ -1,0 +1,26 @@
+{
+  "name": "hotel-rate-comparator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Finds the cheapest hotel rate from two suppliers, orchestrated by Temporal",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "concurrently --kill-others --names temporal,suppliers,worker,backend,frontend \"npm run temporal\" \"npm run suppliers\" \"npm run worker\" \"npm run backend\" \"npm run frontend\"",
+    "temporal": "npm run temporal --workspace backend",
+    "suppliers": "npm run suppliers --workspace backend",
+    "worker": "npm run worker --workspace backend",
+    "backend": "npm run api --workspace backend",
+    "frontend": "npm run dev --workspace frontend",
+    "test": "npm test --workspace backend",
+    "typecheck": "npm run typecheck --workspaces"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "temporal": "tsx src/temporal/devServer.ts",
+    "suppliers": "tsx src/suppliers/server.ts",
+    "worker": "tsx src/temporal/worker.ts",
+    "api": "tsx src/api/server.ts",
+    "test": "node --experimental-vm-modules --disable-warning=ExperimentalWarning ../node_modules/jest/bin/jest.js --runInBand --verbose",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@temporalio/activity": "^1.28.0",
+    "@temporalio/client": "^1.28.0",
+    "@temporalio/common": "^1.28.0",
+    "@temporalio/worker": "^1.28.0",
+    "@temporalio/workflow": "^1.28.0",
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "@temporalio/testing": "^1.28.0",
+    "@types/express": "^5.0.6",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^22.20.8",
+    "jest": "^30.5.2",
+    "ts-jest": "^29.4.16",
+    "tsx": "^4.23.16",
+    "typescript": "5.9"
+  },
+  "jest": {
+    "preset": "ts-jest",
+    "testEnvironment": "node",
+    "roots": [
+      "<rootDir>/tests"
+    ],
+    "testTimeout": 60000
+  }
+}
